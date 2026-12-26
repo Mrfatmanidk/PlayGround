@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111611">
+  <link rel="icon" href="data:,">
+  <title>LAST LIGHT — Quarantine has a pulse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Last Light zombie survival game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">☣</span><div><b>LAST LIGHT</b><small>QUARANTINE DISTRICT 07</small></div></div>
+      <div class="night-tag"><span class="live-dot"></span><span id="phase-label">NIGHT 01 · SURVIVOR</span></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="hud" aria-live="polite">
+      <div class="status-card">
+        <div class="stat-heading"><span id="status-name">MARA VANCE</span><span id="condition">STANDING</span></div>
+        <div class="meter-row"><span class="meter-icon">♥</span><div class="meter-track"><div id="health-fill" class="meter-fill health-fill"></div></div><span id="health-value" class="meter-number">100</span></div>
+        <div class="meter-row infection-row"><span class="meter-icon">☣</span><div class="meter-track"><div id="infection-fill" class="meter-fill infection-fill"></div><i class="infection-mark"></i></div><span id="infection-value" class="meter-number">0%</span></div>
+        <div class="hud-note" id="hud-note">KEEP YOUR DISTANCE. EVERY BITE STAYS WITH YOU.</div>
+      </div>
+      <div class="objective-card"><span class="eyebrow">CURRENT OBJECTIVE</span><strong id="objective">SURVIVE THE NIGHT</strong><div class="objective-sub" id="objective-sub">WAVE 1 INCOMING</div></div>
+      <div class="ammo-card"><span class="ammo-icon">⌁</span><div><b id="ammo-value">12 <i>/ 48</i></b><small id="ammo-label">9MM · SEMI-AUTO</small></div><span id="reload-tag" class="reload-tag"></span></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <div class="crosshair" id="crosshair"></div>
+    <section id="start-screen" class="screen visible">
+      <div class="screen-card intro-card">
+        <div class="overline"><span class="live-dot"></span> FIELD REPORT 07-31 · 02:14 AM</div>
+        <h1>THEY'RE<br><em>AT THE GATE.</em></h1>
+        <p class="intro-copy">One more night. One more magazine.<br>And the infection is already in your blood.</p>
+        <div class="briefing"><span>01 / HOLD THE LINE</span><span>02 / DON'T GET BITTEN</span><span>03 / WHEN YOU TURN… FEED</span></div>
+        <button id="start-button" class="primary-button">ENTER THE QUARANTINE <span>→</span></button>
+        <div class="control-hint"><b>WASD</b> MOVE <i>·</i> <b>MOUSE</b> AIM &amp; FIRE <i>·</i> <b>R</b> RELOAD <i>·</i> <b>SHIFT</b> SPRINT</div>
+        <div class="touch-hint">LEFT THUMB MOVE <i>·</i> RIGHT SIDE ATTACK</div>
+      </div>
+      <div class="screen-stamp">NO EVACUATION<br>NO CURE</div>
+    </section>
+    <section id="pause-screen" class="screen"><div class="screen-card compact-card"><div class="overline">FIELD REPORT PAUSED</div><h2>TAKE A BREATH.</h2><p>The dead don't.</p><button id="resume-button" class="primary-button">BACK TO IT <span>→</span></button><small>PRESS ESC TO RESUME</small></div></section>
+    <section id="end-screen" class="screen"><div class="screen-card compact-card"><div class="overline" id="end-overline">THE NIGHT IS OVER</div><h2 id="end-title">YOU DIDN'T MAKE IT.</h2><p id="end-copy">The quarantine keeps what it takes.</p><div class="end-stats" id="end-stats"></div><button id="restart-button" class="primary-button">TRY AGAIN <span>↻</span></button></div></section>
+    <div id="transform-flash"></div>
+    <div class="mobile-controls" id="mobile-controls"><div id="joystick" class="joystick"><div class="stick-knob"></div></div><button id="attack-button" class="attack-button"><span>✦</span><small id="attack-label">FIRE</small></button><button id="reload-button" class="reload-button">↻</button></div>
+    <footer class="bottomline"><span><i class="keycap">ESC</i> PAUSE</span><span id="bottom-hint">KEEP MOVING. MAKE EVERY ROUND COUNT.</span><span>ASHES TO ASHES <b>✳</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

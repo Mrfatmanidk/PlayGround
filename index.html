@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#111611" />
+  <title>LAST LIGHT — Blacksite 09</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <header class="topbar hud-only">
+      <div class="brand"><span class="brand-mark">LL</span><span>LAST LIGHT <small>BLACKSITE 09</small></span></div>
+      <div class="mission"><span class="live-dot"></span><span>OPERATION: HOLD THE LINE</span><i> / </i><span id="wave-label">WAVE 01</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound">SOUND <b id="sound-state">ON</b></button>
+    </header>
+    <section class="combat-hud hud-only" aria-live="polite">
+      <div class="left-stack">
+        <div class="panel vitality-panel">
+          <div class="panel-head"><span>VITALITY</span><b id="health-number">100</b></div>
+          <div class="bar"><i id="health-bar"></i></div>
+          <div class="limb-row"><span class="limb-label">CONDITION</span><span id="limb-status">ALL SYSTEMS NOMINAL</span></div>
+          <div class="wounds"><i id="leg-state" title="Legs">LEGS <b>●●</b></i><i id="arm-state" title="Arms">ARMS <b>●●</b></i></div>
+        </div>
+        <div class="panel objective-panel"><span class="eyebrow">FIELD REPORT</span><strong id="objective-title">STAY ALIVE</strong><p id="objective-copy">Hostiles inbound. No extraction window.</p></div>
+      </div>
+      <div class="right-stack">
+        <div class="panel score-panel"><span>HOSTILES DOWN</span><strong id="kill-count">00</strong><small>KEEP MOVING</small></div>
+        <div class="panel timer-panel"><span>SURVIVAL TIME</span><strong id="timer">00:00</strong></div>
+      </div>
+    </section>
+    <div class="crosshair hud-only" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="hit-marker" id="hit-marker">×</div>
+    <div class="damage-flash" id="damage-flash"></div>
+    <div class="bottom-hud hud-only">
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><kbd>SHIFT</kbd><span>SPRINT</span><kbd>R</kbd><span>RELOAD</span></div>
+      <div class="weapon-readout"><div class="weapon-label"><span class="weapon-icon">▰</span><span>RANGER-12 <small>ASSAULT RIFLE</small></span></div><div class="ammo"><b id="ammo-count">30</b><span>/</span><i id="reserve-count">120</i><small>9MM</small></div></div>
+    </div>
+    <div class="mobile-controls hud-only" id="mobile-controls"><div class="move-pad" id="move-pad"><span>MOVE</span><i></i></div><div class="mobile-actions"><button id="mobile-reload">↻<small>RELOAD</small></button><button class="fire-button" id="mobile-fire">FIRE</button></div></div>
+
+    <section class="screen start-screen" id="start-screen">
+      <div class="screen-top"><span class="status-tag"><i></i> FIELD SIGNAL ACTIVE</span><span class="sector">SECTOR 04<span> • </span> NORTHERN RIDGE</span></div>
+      <div class="title-block"><div class="overline">YOU ARE THE LAST LINE</div><h1>LAST<br><em>LIGHT</em><sup>09</sup></h1><p class="subtitle">They keep coming. You keep breathing.</p></div>
+      <div class="start-bottom"><div class="briefing"><span class="brief-label">MISSION BRIEF</span><p>Blacksite perimeter is compromised. Hold your ground, conserve ammunition, and survive as long as you can.</p><div class="brief-stats"><span><b>01</b> OPERATOR</span><span><b>∞</b> HOSTILES</span><span><b>ZERO</b> EXTRACT</span></div></div><div class="launch"><button id="start-button">DEPLOY <span>↗</span></button><small>CLICK TO ENTER THE ZONE</small></div></div>
+      <div class="start-controls"><span><kbd>WASD</kbd> MOVE</span><span><kbd>MOUSE</kbd> AIM</span><span><kbd>LMB</kbd> FIRE</span><span><kbd>R</kbd> RELOAD</span><span class="escape-note">ESC TO RELEASE MOUSE</span></div>
+    </section>
+
+    <section class="screen pause-screen hidden" id="pause-screen"><div class="pause-card"><span class="status-tag"><i></i> COMMS OPEN</span><div class="overline">TEMPORARY RESPITE</div><h2>HOLD<br><em>POSITION</em></h2><p>Take a breath. They won't.</p><button id="resume-button">BACK TO THE FIGHT <span>↗</span></button><small>PRESS ESC OR CLICK TO RESUME</small></div></section>
+    <section class="screen end-screen hidden" id="end-screen"><div class="pause-card"><span class="status-tag danger"><i></i> SIGNAL LOST</span><div class="overline">OPERATION CONCLUDED</div><h2>LIGHTS<br><em>OUT</em></h2><p id="end-copy">The perimeter has fallen.</p><div class="final-stats"><div><span>SURVIVED</span><b id="final-time">00:00</b></div><div><span>HOSTILES DOWN</span><b id="final-kills">00</b></div><div><span>WAVE REACHED</span><b id="final-wave">01</b></div></div><button id="restart-button">RUN IT BACK <span>↗</span></button><small>THEY'RE ALREADY ON THEIR WAY</small></div></section>
+    <div class="toast" id="toast"></div>
+    <footer class="hud-footer hud-only"><span>BLACKSITE 09 <i>•</i> PERIMETER DEFENSE</span><span id="lock-hint">CLICK TO CAPTURE MOUSE</span></footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
